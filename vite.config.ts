@@ -5,7 +5,7 @@ const nasaProxy = {
   target: 'https://exoplanetarchive.ipac.caltech.edu',
   changeOrigin: true,
   secure: true,
-  rewrite: () => '/TAP/sync',
+  rewrite: (path: string) => path.replace(/^\/api\/exoplanets/, '/TAP/sync'),
 }
 
 export default defineConfig({
