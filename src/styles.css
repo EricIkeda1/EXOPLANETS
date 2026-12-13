@@ -153,3 +153,45 @@ td { color: #9aa9bc; font-size: 10px; padding: 13px 9px; border-bottom: 1px soli
   .sidebar { width: 270px; transform: translateX(-100%); transition: transform .25s ease; box-shadow: 15px 0 45px rgba(0,0,0,.25); }.sidebar.sidebar-open { transform: translateX(0); }.mobile-scrim { display: block; position: fixed; inset: 0; z-index: 19; border: 0; background: rgba(0,0,0,.55); }.close-mobile { display: grid; margin-left: auto; }.main-content { margin-left: 0; }.topbar { height: 58px; padding: 0 17px; }.mobile-menu { display: grid; }.breadcrumb { margin-right: auto; margin-left: 8px; }.topbar-actions { gap: 9px; }.live-status { font-size: 8px; }.page-wrap { padding: 27px 17px 20px; }.welcome-row { align-items: flex-start; gap: 12px; flex-direction: column; margin-bottom: 18px; }h1 { font-size: 28px; }.refresh-button { align-self: flex-start; }.hero-panel { grid-template-columns: 1fr; }.hero-copy { padding: 25px 22px 20px; }.hero-art { min-height: 185px; }.planet-sphere { width: 145px; height: 145px; }.planet-glow { width: 175px; height: 175px; }.orbit-one { width: 260px; }.orbit-two { width: 300px; }.stats-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }.stat-card { padding: 12px; }.stat-value { font-size: 20px; }.content-grid { gap: 10px; }.section-panel { padding: 14px; }.right-column { grid-template-columns: 1fr; }.table-toolbar { align-items: stretch; flex-direction: column; }.filter-select select { max-width: none; flex: 1; }.page-footer { flex-direction: column; gap: 7px; }.table-footer { flex-direction: column; gap: 5px; }.modal-stats { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 390px) { .stats-grid { grid-template-columns: 1fr 1fr; }.stat-top { font-size: 7px; }.stat-value { font-size: 18px; }.planet-modal { padding: 22px 17px; } }
+
+/* Telas funcionais adicionais do EXOPLANETS */
+.view-panel { margin-bottom: 16px; }
+.action-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid var(--line); border-radius:8px; padding:9px 12px; background:#17263a; color:#c9dcf1; font-size:11px; white-space:nowrap; }
+.action-button:hover { background:#203650; border-color:rgba(145,184,232,.3); }
+.action-button:disabled { opacity:.4; cursor:not-allowed; }
+.table-name { display:flex; align-items:center; gap:9px; padding:0; border:0; color:#dce7f4; background:transparent; text-align:left; }
+.table-name:hover strong { color:#a9c9ee; }
+.row-actions { display:flex; align-items:center; gap:5px; }
+.small-icon { width:29px; height:29px; display:grid; place-items:center; border:1px solid transparent; border-radius:7px; background:transparent; color:#8294aa; }
+.small-icon:hover,.small-icon.active { color:#c4dcf6; background:#1b2d43; border-color:var(--line); }
+.small-icon.active { color:#e9c77d; }
+.system-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.system-item { display:flex; align-items:flex-start; gap:13px; min-width:0; padding:16px; border:1px solid var(--line); border-radius:9px; background:#0b1420; }
+.system-icon { width:38px; height:38px; flex:0 0 auto; display:grid; place-items:center; border-radius:10px; color:#a9c5e6; background:#1a2b40; }
+.system-info { flex:1; min-width:0; }
+.system-info h4 { margin:1px 0 5px; color:#e0eaf6; font:600 14px 'Space Grotesk',sans-serif; }
+.system-info p { margin:0 0 10px; color:#8292a7; font-size:10px; }
+.system-planets { display:flex; flex-wrap:wrap; gap:6px; }
+.system-planets button { padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:#152337; color:#a9c6e7; font-size:9px; }
+.system-distance { color:#778aa2; font-size:9px; white-space:nowrap; }
+.selection-count { color:#9db8d8; font-size:10px; }
+.compare-picker { display:grid; grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr); gap:12px; align-items:start; }
+.compare-picker > .search-box { min-height:39px; }
+.compare-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; max-height:220px; overflow:auto; }
+.compare-option { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 10px; border:1px solid var(--line); border-radius:7px; background:#0b1420; color:#d7e4f3; text-align:left; font-size:10px; }
+.compare-option small { display:block; margin-top:4px; color:#75869d; font-size:9px; }
+.compare-option.selected { border-color:rgba(145,184,232,.45); background:#182a40; color:#dcecff; }
+.add-mark { color:#9bbce2; font-size:17px; }
+.comparison-table { overflow-x:auto; margin-top:18px; }
+.comparison-table table { min-width:520px; }
+.comparison-table td:first-child { color:#c0d0e2; font-weight:600; }
+.empty-library { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; min-height:210px; text-align:center; color:#8294aa; }
+.empty-library > svg { color:#91b8e8; }
+.empty-library strong { color:#dce7f4; font-size:13px; }
+.empty-library p { max-width:370px; margin:0 0 7px; color:#8191a6; font-size:11px; line-height:1.7; }
+.library-intro { margin:-4px 0 17px; color:#8798ad; font-size:11px; line-height:1.7; }
+.method-overview { margin-top:14px; }
+.method-overview p { max-width:900px; color:#91a1b5; font-size:11px; line-height:1.8; }
+.modal-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:15px; }
+@media(max-width:900px) { .system-grid { grid-template-columns:1fr; } .compare-picker { grid-template-columns:1fr; } }
+@media(max-width:600px) { .system-item { flex-wrap:wrap; } .system-distance { width:100%; padding-left:51px; } .compare-options { grid-template-columns:1fr; } .section-heading { align-items:flex-start; flex-wrap:wrap; } .modal-actions .action-button { flex:1; } }
