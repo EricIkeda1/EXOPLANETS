@@ -876,3 +876,89 @@ body{background:#050912}
 @media(max-width:850px){.stellar-header{align-items:flex-start;flex-wrap:wrap;padding:12px 16px 9px}.stellar-brand{min-height:38px}.stellar-actions{margin-left:auto}.stellar-navigation{order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding:2px 0 5px;scrollbar-width:none}.stellar-navigation::-webkit-scrollbar{display:none}.stellar-nav-link{flex:0 0 auto}.stellar-nav-link svg{display:block}.stellar-context{padding-inline:17px}.page-wrap{padding:19px 16px 24px}.mission-stage{grid-template-columns:1fr}.mission-intel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.intel-head,.intel-button{grid-column:1/-1}.mission-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.stellar-header{padding-inline:12px}.stellar-nav-link{min-height:36px;padding-inline:10px;font-size:8px}.stellar-nav-link svg{width:13px}.stellar-brand strong{font-size:11px}.stellar-context-right{display:none}.page-wrap{padding-inline:12px}.mission-universe{min-height:510px}.mission-copy{top:31px;left:21px;max-width:86%}.mission-copy h2{font-size:32px}.mission-planet-core{width:220px;right:0;top:66%}.mission-planet-halo{width:260px;right:-4%;top:66%}.mission-focus{bottom:42px;top:auto;left:12px;right:auto;width:160px}.mission-intel{grid-template-columns:1fr}.intel-head,.intel-button{grid-column:auto}.mission-bottom{grid-template-columns:1fr}.page-footer{gap:8px;flex-direction:column;align-items:flex-start}.viewer-main{padding:12px}}
 @media(prefers-reduced-motion:reduce){.mission-planet-core{animation:none}}
+
+
+/* Adaptação do layout NOVA exportado do Figma para o catálogo EXOPLANETS */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+.app-shell{font-family:'Manrope',sans-serif}
+.stellar-header{background:rgba(7,11,18,.96);backdrop-filter:blur(18px)}
+.stellar-brand strong{font-family:'Space Grotesk',sans-serif;letter-spacing:.16em}
+.stellar-navigation{background:rgba(20,26,37,.82);border:1px solid rgba(255,255,255,.11);border-radius:999px;padding:4px}
+.stellar-nav-link{border-radius:999px;padding:10px 12px}
+.stellar-nav-link.active{background:rgba(255,255,255,.1);box-shadow:0 0 18px rgba(120,180,232,.13)}
+.stellar-main{background:#080c13}
+.stellar-context{background:rgba(9,14,23,.82)}
+.page-wrap{max-width:1536px;width:100%;padding:25px clamp(16px,2.5vw,38px) 28px}
+.figma-dashboard{display:grid;gap:13px;color:#edf2f7}
+.figma-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:390px;overflow:hidden;border:1px solid #293746;border-radius:23px;background:#080e18}
+.figma-hero-art{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.figma-hero-art img{position:absolute;right:0;top:0;width:78%;height:100%;object-fit:cover;object-position:center 48%;opacity:.95}
+.figma-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#080c13 0%,#080c13f2 25%,#080c1390 46%,transparent 78%),linear-gradient(0deg,#080c13 0%,transparent 35%,#080c1355 100%)}
+.figma-hero-copy{position:relative;z-index:2;width:min(49%,570px);padding:38px 0 40px clamp(25px,3.5vw,54px)}
+.figma-kicker{display:flex;align-items:center;gap:7px;color:#a6d5f6;font:600 8px 'IBM Plex Mono',monospace;letter-spacing:1.5px}
+.figma-hero-copy h2{margin:17px 0 13px;font:500 clamp(38px,4.4vw,62px)/.99 'Space Grotesk',sans-serif;letter-spacing:-2.8px}
+.figma-hero-copy h2 em{font-style:normal;color:#c5eda4}
+.figma-hero-copy p{max-width:390px;margin:0 0 23px;color:#a6b1c0;font-size:11px;line-height:1.8}
+.figma-primary{display:inline-flex;align-items:center;gap:16px;min-height:45px;padding:0 20px;border:1px solid #d8edff;border-radius:999px;background:linear-gradient(115deg,#eff7ff,#a7d3f4);color:#101c2a;font-size:10px;font-weight:800;box-shadow:0 0 22px #83c9ff45}
+.figma-hero-meta{display:flex;flex-wrap:wrap;gap:17px;margin-top:28px;color:#8ba0b6;font:500 7px 'IBM Plex Mono',monospace;letter-spacing:1px}
+.figma-hero-meta span{display:flex;align-items:center;gap:7px}
+.figma-hero-meta i{width:6px;height:6px;border-radius:50%;background:#a9e4bc;box-shadow:0 0 9px #a9e4bc}
+.figma-hero-target{position:absolute;right:22px;top:22px;width:205px;padding:14px;border:1px solid #ffffff24;border-radius:15px;background:#0c1422b8;backdrop-filter:blur(16px)}
+.figma-hero-target span,.figma-hero-target small{display:block;color:#a4b5c8;font:500 7px 'IBM Plex Mono',monospace;letter-spacing:1px}
+.figma-hero-target strong{display:block;margin:8px 0 4px;font:600 17px 'Space Grotesk',sans-serif}
+.figma-hero-target button{display:flex;align-items:center;gap:5px;margin-top:11px;color:#b6ddfb;font-size:9px}
+.figma-hero-target button:disabled{opacity:.5}
+.figma-hero-count{position:absolute;right:24px;bottom:22px;display:grid;justify-items:end}
+.figma-hero-count strong{font:500 29px 'Space Grotesk',sans-serif}
+.figma-hero-count span{color:#a6b9ce;font:500 7px 'IBM Plex Mono',monospace;letter-spacing:1.3px}
+.figma-hero-count i{width:45px;height:2px;margin-top:8px;background:#b7e1ff;box-shadow:0 0 12px #8dcfff}
+.figma-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.figma-stat{position:relative;min-height:137px;overflow:hidden;padding:15px 16px;border:1px solid #293746;border-radius:14px;background:linear-gradient(145deg,#111d2c,#0b121e)}
+.figma-stat>div:first-child{display:flex;align-items:center;justify-content:space-between;color:#8fa8c0;font:600 7px 'IBM Plex Mono',monospace;letter-spacing:1px}
+.figma-stat>div:first-child svg{color:#a7d8fa}
+.figma-stat>strong{display:block;margin:14px 0 2px;font:600 clamp(22px,2vw,29px) 'Space Grotesk',sans-serif;letter-spacing:-1px}
+.figma-stat>small{color:#859bb2;font-size:8px}
+.figma-mini-bars{display:flex;align-items:flex-end;gap:4px;height:20px;margin-top:7px}
+.figma-mini-bars i{flex:1;height:38%;background:linear-gradient(#b5e2ff,#477da8);border-radius:2px 2px 0 0;opacity:.8}
+.figma-mini-bars i:nth-child(3n+1){height:78%}.figma-mini-bars i:nth-child(3n+2){height:53%}
+.figma-orbit-art{position:absolute;right:20px;bottom:-18px;width:76px;height:76px;border:1px solid #8fc8ed45;border-radius:50%}
+.figma-orbit-art:before{content:"";position:absolute;inset:12px;border:1px solid #8fc8ed45;border-radius:50%}
+.figma-orbit-art i{position:absolute;left:33px;top:33px;width:9px;height:9px;border-radius:50%;background:#a8dfff;box-shadow:0 0 14px #8dcfff}
+.figma-orbit-art b{position:absolute;right:8px;top:17px;width:5px;height:5px;border-radius:50%;background:#d5f1ff}
+.figma-stat-line{height:3px;margin-top:13px;background:#ffffff18;border-radius:5px;overflow:hidden}
+.figma-stat-line i{display:block;height:100%;background:linear-gradient(90deg,#7eb7e2,#d2eeff)}
+.figma-year-bars{display:flex;align-items:flex-end;gap:4px;height:21px;margin-top:7px}
+.figma-year-bars i{flex:1;max-width:13px;border-radius:2px 2px 0 0;background:linear-gradient(#b5e2ff,#477da8)}
+.figma-lower-grid{display:grid;grid-template-columns:1.2fr 1fr .85fr;gap:10px}
+.figma-panel{min-width:0;padding:16px;border:1px solid #293746;border-radius:15px;background:linear-gradient(145deg,#101a28,#0a121e)}
+.figma-panel header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.figma-panel h3{margin:5px 0 0;font:600 17px 'Space Grotesk',sans-serif}
+.figma-panel header>svg{color:#a6d5f6}
+.figma-panel header button{display:flex;align-items:center;gap:3px;color:#a9d7f7;font:600 7px 'IBM Plex Mono',monospace}
+.figma-world-row{display:flex;align-items:center;gap:10px;width:100%;min-height:49px;padding:5px 0;border-top:1px solid #ffffff0c;text-align:left}
+.figma-world-orb{width:28px;height:28px;flex:0 0 auto;border-radius:50%;background:radial-gradient(circle at 32% 25%,#e5f6ff,#83aeca 42%,#152b40 75%);box-shadow:inset -5px -4px 9px #030914,0 0 12px #78b8e52b}
+.figma-world-orb.orb-1{background:radial-gradient(circle at 32% 25%,#f5dfbd,#b77d55 42%,#281c25 75%)}
+.figma-world-orb.orb-2{background:radial-gradient(circle at 32% 25%,#dce9ef,#7d9eac 42%,#142335 75%)}
+.figma-world-name{flex:1;min-width:0}.figma-world-name strong,.figma-world-name small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.figma-world-name strong{font-size:9px;color:#e9f3fc}.figma-world-name small{margin-top:3px;color:#8199b1;font-size:7px}
+.figma-world-method{max-width:100px;overflow:hidden;color:#8da7c0;font-size:7px;text-overflow:ellipsis;white-space:nowrap}
+.figma-world-row>svg{color:#8fbde1}
+.figma-method-panel{display:flex;flex-direction:column;gap:11px}
+.figma-method-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(35px,.8fr) 25px;align-items:center;gap:8px;color:#9eafc1;font-size:8px}
+.figma-method-row>i{height:3px;border-radius:5px;background:#ffffff1c;overflow:hidden}
+.figma-method-row>i>b{display:block;height:100%;background:linear-gradient(90deg,#75b6e4,#c5e9ff)}
+.figma-method-row>strong{text-align:right;color:#d9e9f7;font-size:8px}
+.figma-method-note{display:grid;gap:4px;margin-top:auto;padding:10px;border:1px solid #ffffff12;border-radius:9px;background:#ffffff06}
+.figma-method-note span{color:#7f9bb7;font:500 6px 'IBM Plex Mono',monospace;letter-spacing:1px}
+.figma-method-note strong{font:600 12px 'Space Grotesk',sans-serif}
+.figma-method-note small,.figma-muted{color:#91a5b9;font-size:8px}
+.figma-visual-panel{display:flex;flex-direction:column;gap:9px}
+.figma-visual-panel h3{font-size:16px;line-height:1.25}
+.figma-valley{position:relative;height:115px;overflow:hidden;border:1px solid #ffffff1c;border-radius:10px;background:#0a1420}
+.figma-valley img{width:100%;height:100%;object-fit:cover;opacity:.8}
+.figma-valley span{position:absolute;bottom:7px;left:8px;color:#d4e8f9;font:500 6px 'IBM Plex Mono',monospace;letter-spacing:1px}
+.figma-visual-panel p{color:#91a5b9;font-size:8px;line-height:1.6}
+.figma-visual-panel>button{display:flex;align-items:center;gap:5px;margin-top:auto;color:#b8dcf7;font-size:8px}
+@media(max-width:1050px){.figma-lower-grid{grid-template-columns:1fr 1fr}.figma-visual-panel{grid-column:1/-1}.figma-visual-panel .figma-valley{height:145px}}
+@media(max-width:760px){.page-wrap{padding:16px 12px 24px}.figma-hero{min-height:520px;align-items:flex-start}.figma-hero-art img{top:auto;bottom:0;right:-24%;width:130%;height:66%;object-position:55% center}.figma-hero-shade{background:linear-gradient(180deg,#080c13 0%,#080c13f5 25%,#080c1370 55%,#080c1360 100%),linear-gradient(90deg,#080c13aa,transparent)}.figma-hero-copy{width:88%;padding:28px 20px}.figma-hero-copy h2{font-size:43px}.figma-hero-target{top:auto;right:12px;bottom:15px;width:170px;padding:11px}.figma-hero-count{right:auto;left:18px;bottom:21px;justify-items:start}.figma-hero-count strong{font-size:23px}.figma-stat-grid{grid-template-columns:1fr 1fr}.figma-stat{min-height:125px;padding:12px}.figma-stat>div:first-child{font-size:6px}.figma-lower-grid{grid-template-columns:1fr}.figma-visual-panel{grid-column:auto}.figma-world-method{display:none}}
+@media(max-width:420px){.figma-hero-copy h2{font-size:37px}.figma-hero-copy{width:96%}.figma-hero-target{width:148px}.figma-hero-meta{font-size:6px;gap:8px}.figma-stat>strong{font-size:22px}}

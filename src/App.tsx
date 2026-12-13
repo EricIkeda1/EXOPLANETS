@@ -153,29 +153,28 @@ function pageDescription(section: Section) {
   return descriptions[section]
 }
 function Overview({planets,loading,systems,transitCount,years,recent,onExplore,onSelect}:{planets:Planet[];loading:boolean;systems:number;transitCount:number;years:number[];recent:Planet[];onExplore:()=>void;onSelect:(p:Planet)=>void}) {
-  const methods = planets.reduce<Record<string,number>>((acc,p)=>{const k=p.discoverymethod??'Não informado';acc[k]=(acc[k]??0)+1;return acc},{})
-  const entries=Object.entries(methods).sort((a,b)=>b[1]-a[1]).slice(0,5)
-  const max=Math.max(1,...entries.map(x=>x[1]))
+  const methods=planets.reduce<Record<string,number>>((acc,p)=>{const k=p.discoverymethod??'Não informado';acc[k]=(acc[k]??0)+1;return acc},{})
+  const entries=Object.entries(methods).sort((a,b)=>b[1]-a[1]).slice(0,4)
+  const max=Math.max(1,...entries.map(([,n])=>n))
   const latest=recent[0]
-  return <div className="mission-dashboard">
-    <header className="mission-heading"><div><span className="eyebrow"><Sparkles size={12}/> OBSERVATÓRIO EXOPLANETÁRIO</span><h1>Explore o que existe <em>além.</em></h1><p>Uma central de exploração para investigar mundos fora do Sistema Solar.</p></div><div className="mission-status"><span className="status-dot"/>{loading?'SINCRONIZANDO':'CATÁLOGO DISPONÍVEL'}<small>{planets.length} REGISTROS</small></div></header>
-    <section className="mission-stage"><div className="mission-universe">
-      <div className="mission-starfield"/><div className="mission-nebula"/><div className="mission-orbit orbit-a"/><div className="mission-orbit orbit-b"/>
-      <div className="mission-planet-halo"/><div className="mission-planet-core"/>
-      <div className="mission-copy"><span className="eyebrow">MISSÃO 001 / DESCOBERTA</span><h2>Existem mundos<br/><em>que ainda não vimos.</em></h2><p>Explore sistemas planetários distantes, compare suas propriedades e descubra como a ciência encontra novos mundos.</p><button className="hero-button" onClick={onExplore}>Iniciar exploração <ChevronRight size={15}/></button></div>
-      <div className="mission-focus"><small>DESTAQUE DO CATÁLOGO</small><strong>{latest?.pl_name??'Exoplanetas'}</strong><span>{latest?.hostname??'Aguardando dados'}</span><button onClick={()=>latest&&onSelect(latest)} disabled={!latest}>Ver perfil <ChevronRight size={13}/></button></div>
-      <div className="mission-coordinate">VISUALIZAÇÃO CONCEITUAL · REPRESENTAÇÃO ARTÍSTICA</div>
-    </div><aside className="mission-intel"><div className="intel-head"><span><Sparkles size={14}/> CENTRAL DE DADOS</span><b>AO VIVO</b></div>
-      <article><small>SISTEMAS IDENTIFICADOS</small><strong>{loading?'...':systems}</strong><span>Estrelas hospedeiras no catálogo</span><div className="intel-orbit"/></article>
-      <article><small>DETECÇÕES POR TRÂNSITO</small><strong>{loading?'...':transitCount}</strong><span>Registros classificados por trânsito</span><div className="intel-line"><i style={{width:(planets.length?transitCount/planets.length*100:0)+'%'}}/></div></article>
-      <article><small>REGISTRO EM DESTAQUE</small><strong className="intel-planet">{latest?.pl_name??'Aguardando'}</strong><span>{latest?.hostname??'Sem registro disponível'}</span></article>
-      <button className="intel-button" onClick={onExplore}>Explorar catálogo <ChevronRight size={14}/></button>
-    </aside></section>
-    <section className="mission-bottom">
-      <article className="mission-card"><small>PLANETAS NO CATÁLOGO</small><strong>{loading?'...':planets.length.toLocaleString('pt-BR')}</strong><span>Registros nesta consulta</span><div className="spark-bars">{Array.from({length:12},(_,i)=><i key={i}/>)}</div></article>
-      <article className="mission-card"><small>PERÍODO DE DESCOBERTAS</small><strong>{years.length?Math.min(...years)+' – '+Math.max(...years):'Não informado'}</strong><span>Anos representados nos registros carregados</span><div className="year-dots">{years.slice(-8).map((y,i)=><i key={y} style={{height:(25+i*8)+'%'}} title={String(y)}/>)}</div></article>
-      <article className="mission-card"><small>MÉTODOS DE DETECÇÃO</small>{entries.map(([name,count])=><div className="mission-method" key={name}><span>{methodName(name)}</span><i><b style={{width:(count/max*100)+'%'}}/></i><strong>{count}</strong></div>)}</article>
-      <article className="mission-card mission-recent"><small>DESCOBERTAS EM DESTAQUE <button onClick={onExplore}>VER TODOS</button></small>{recent.slice(0,3).map((p,i)=><button key={p.pl_name} onClick={()=>onSelect(p)}><i className={'world-dot dot-'+i}/><span><b>{p.pl_name}</b><em>{p.hostname} · {p.disc_year??'Ano não informado'}</em></span><ChevronRight size={13}/></button>)}</article>
+  const largest=planets.filter(p=>p.pl_rade!=null).sort((a,b)=>(b.pl_rade??0)-(a.pl_rade??0))[0]
+  return <div className="figma-dashboard">
+    <section className="figma-hero">
+      <div className="figma-hero-art"><img src="/space/nova.webp" alt="Representação artística de um planeta distante no espaço"/><div className="figma-hero-shade"/></div>
+      <div className="figma-hero-copy"><span className="figma-kicker"><Sparkles size={12}/> OBSERVATÓRIO / EXPLORAÇÃO CIENTÍFICA</span><h2>Explore.<br/>Descubra.<br/><em>Vá além.</em></h2><p>Investigue mundos fora do Sistema Solar, explore sistemas estelares e compare descobertas com dados do arquivo científico da NASA.</p><button className="figma-primary" onClick={onExplore}>Iniciar exploração <ChevronRight size={16}/></button><div className="figma-hero-meta"><span><i/> {loading?'CONECTANDO AO CATÁLOGO':'CATÁLOGO SINCRONIZADO'}</span><span>NASA EXOPLANET ARCHIVE</span></div></div>
+      <div className="figma-hero-target"><span>ALVO EM DESTAQUE</span><strong>{latest?.pl_name??'Exoplanetas'}</strong><small>{latest?.hostname??'Aguardando registros científicos'}</small><button onClick={()=>latest&&onSelect(latest)} disabled={!latest}>Abrir perfil <ChevronRight size={13}/></button></div>
+      <div className="figma-hero-count"><strong>{planets.length.toLocaleString('pt-BR')}</strong><span>PLANETAS NO CATÁLOGO</span><i/></div>
+    </section>
+    <section className="figma-stat-grid">
+      <article className="figma-stat"><div><span>PLANETAS CONFIRMADOS</span><Orbit size={16}/></div><strong>{loading?'...':planets.length.toLocaleString('pt-BR')}</strong><small>Registros carregados nesta consulta</small><div className="figma-mini-bars">{Array.from({length:13},(_,i)=><i key={i}/>)}</div></article>
+      <article className="figma-stat"><div><span>SISTEMAS ESTELARES</span><Star size={16}/></div><strong>{loading?'...':systems.toLocaleString('pt-BR')}</strong><small>Estrelas hospedeiras identificadas</small><div className="figma-orbit-art"><i/><b/></div></article>
+      <article className="figma-stat"><div><span>DETECÇÕES POR TRÂNSITO</span><Activity size={16}/></div><strong>{loading?'...':transitCount.toLocaleString('pt-BR')}</strong><small>Planetas identificados por trânsito</small><div className="figma-stat-line"><i style={{width:(planets.length?transitCount/planets.length*100:0)+'%'}}/></div></article>
+      <article className="figma-stat"><div><span>PERÍODO DAS DESCOBERTAS</span><Atom size={16}/></div><strong>{years.length?Math.min(...years)+' – '+Math.max(...years):'--'}</strong><small>Anos presentes nos registros carregados</small><div className="figma-year-bars">{years.slice(-10).map((y,i)=><i key={y} title={String(y)} style={{height:(22+i*7)+'%'}}/>)}</div></article>
+    </section>
+    <section className="figma-lower-grid">
+      <article className="figma-panel figma-recent"><header><div><span className="figma-kicker">ARQUIVO CIENTÍFICO</span><h3>Descobertas recentes</h3></div><button onClick={onExplore}>VER CATÁLOGO <ChevronRight size={13}/></button></header>{recent.slice(0,5).map((p,i)=><button className="figma-world-row" key={p.pl_name} onClick={()=>onSelect(p)}><span className={'figma-world-orb orb-'+i}/><span className="figma-world-name"><strong>{p.pl_name}</strong><small>{p.hostname} · {p.disc_year??'Ano não informado'}</small></span><span className="figma-world-method">{methodName(p.discoverymethod)}</span><ChevronRight size={14}/></button>)}</article>
+      <article className="figma-panel figma-method-panel"><header><div><span className="figma-kicker">COMO ENCONTRAMOS NOVOS MUNDOS</span><h3>Métodos de descoberta</h3></div><Activity size={17}/></header>{entries.map(([name,count])=><div className="figma-method-row" key={name}><span>{methodName(name)}</span><i><b style={{width:(count/max*100)+'%'}}/></i><strong>{count}</strong></div>)}{!entries.length&&<p className="figma-muted">Aguardando dados do catálogo.</p>}<div className="figma-method-note"><span>MAIOR RAIO REGISTRADO NA CONSULTA</span><strong>{largest?largest.pl_name:'Não disponível'}</strong><small>{largest?.pl_rade!=null?formatValue(largest.pl_rade)+' raios terrestres':'Sem medição disponível'}</small></div></article>
+      <article className="figma-panel figma-visual-panel"><span className="figma-kicker">EXPLORAÇÃO VISUAL</span><h3>Um universo de possibilidades.</h3><div className="figma-valley"><img src="/space/valley.webp" alt="Paisagem alienígena conceitual"/><span>REPRESENTAÇÃO ARTÍSTICA</span></div><p>Visualize mundos distantes em três dimensões e investigue suas propriedades físicas e orbitais.</p><button onClick={()=>onExplore()}>Explorar exoplanetas <ChevronRight size={14}/></button></article>
     </section>
   </div>
 }
