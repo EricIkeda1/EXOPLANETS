@@ -13,20 +13,37 @@ export type Planet = {
 const API_URL = '/api/exoplanets'
 
 export async function fetchPlanets(): Promise<Planet[]> {
-  const query = `SELECT TOP 250 pl_name, hostname, discoverymethod, disc_year, pl_rade, pl_bmasse, pl_orbper, pl_eqt, sy_dist FROM pscomppars WHERE pl_name IS NOT NULL ORDER BY disc_year DESC`
-  const params = new URLSearchParams({ query, format: 'json' })
+  const query = `SELECT pl_name, hostname, discoverymethod, disc_year, pl_rade, pl_bmasse, pl_orbper, pl_eqt, sy_dist FROM pscomppars WHERE pl_name IS NOT NULL ORDER BY disc_year DESC`
+  const params = new URLSearchParams({
+    query,
+    format: 'json',
+    MAXREC: '250',
+  })
+
   const response = await fetch(`${API_URL}?${params.toString()}`)
+  const responseBody = await response.text()
 
   if (!response.ok) {
-    throw new Error(`A NASA respondeu com o status ${response.status}.`)
+    const detail = responseBody.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+    throw new Error(
+      detail
+        ? `NASA Exoplanet Archive (HTTP ${response.status}): ${detail.slice(0, 280)}`
+        : `NASA Exoplanet Archive respondeu com HTTP ${response.status}.`,
+    )
   }
 
-  const data: unknown = await response.json()
-  if (!Array.isArray(data)) {
-    throw new Error('A resposta da NASA não contém uma lista válida de planetas.')
+  try {
+    const data: unknown = JSON.parse(responseBody)
+    if (!Array.isArray(data)) {
+      throw new Error('A resposta da NASA não contém uma lista válida de planetas.')
+    }
+    return data as Planet[]
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      throw new Error('A NASA retornou uma resposta em formato inesperado.')
+    }
+    throw error
   }
-
-  return data as Planet[]
 }
 
 export const formatValue = (value: number | null, digits = 2) =>
