@@ -813,3 +813,66 @@ td { color:#a9b9cb; }
 @media(max-width:760px){.mission-heading{align-items:flex-start;flex-direction:column}.mission-stage{grid-template-columns:1fr}.mission-universe{min-height:500px}.mission-copy{top:30px;left:22px;transform:none;max-width:78%}.mission-copy h2{font-size:34px}.mission-planet-core{width:230px;right:4%;top:66%}.mission-planet-halo{width:270px;right:0;top:66%}.mission-focus{top:auto;bottom:48px;right:12px;width:150px}.mission-intel{display:grid;grid-template-columns:1fr 1fr}.intel-head,.intel-button{grid-column:1/-1}.mission-bottom{grid-template-columns:1fr 1fr}}
 @media(max-width:460px){.mission-bottom{grid-template-columns:1fr}.mission-universe{min-height:520px}.mission-copy{max-width:90%}.mission-copy h2{font-size:30px}.mission-planet-core{width:195px;right:0;top:67%}.mission-planet-halo{width:230px;right:-5%;top:67%}.mission-focus{left:12px;right:auto;bottom:38px}.mission-intel{grid-template-columns:1fr}.intel-head,.intel-button{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.mission-planet-core{animation:none}}
+
+
+/* Identidade visual inspirada no protótipo Figma Stellar / NOVA */
+:root{--stellar-blue:#a9d9ff;--stellar-ice:#d9efff;--stellar-line:rgba(157,198,235,.17);--stellar-panel:rgba(11,20,34,.88)}
+body{background:#050912}
+.app-shell{display:block;min-height:100vh;background:radial-gradient(ellipse at 50% -25%,rgba(43,86,130,.18),transparent 48%),#050912}
+.stellar-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:68px;padding:0 clamp(18px,3.4vw,54px);border-bottom:1px solid rgba(151,189,225,.13);background:rgba(5,10,19,.88);backdrop-filter:blur(22px)}
+.stellar-brand{display:flex;align-items:center;gap:11px;flex:0 0 auto;padding:0;border:0;background:none;color:#eff7ff;text-align:left}
+.stellar-brand-mark{display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(146,203,246,.38);border-radius:50%;background:radial-gradient(circle at 30% 20%,rgba(120,190,239,.3),rgba(15,35,58,.7));color:#b9e2ff;box-shadow:0 0 18px rgba(83,157,216,.15)}
+.stellar-brand strong,.stellar-brand small{display:block}
+.stellar-brand strong{font:600 12px 'Space Grotesk',sans-serif;letter-spacing:1.8px}
+.stellar-brand small{margin-top:3px;color:#7893af;font-size:7px;letter-spacing:1.7px}
+.stellar-navigation{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}
+.stellar-nav-link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 12px;border:1px solid transparent;border-radius:999px;background:transparent;color:#8fa4bc;font-size:9px;white-space:nowrap;transition:all .2s}
+.stellar-nav-link svg{color:#91b9da}
+.stellar-nav-link:hover{color:#e8f5ff;background:rgba(139,190,232,.07)}
+.stellar-nav-link.active{border-color:rgba(130,192,240,.42);background:linear-gradient(120deg,rgba(82,142,194,.2),rgba(18,39,62,.55));color:#e8f5ff;box-shadow:inset 0 0 13px rgba(104,176,230,.08),0 0 17px rgba(88,156,213,.12)}
+.stellar-nav-link.active svg{color:#bde4ff}
+.stellar-actions{display:flex;align-items:center;gap:13px;flex:0 0 auto}
+.stellar-icon-button{display:grid;width:35px;height:35px;place-items:center;border:1px solid rgba(163,196,226,.18);border-radius:50%;background:rgba(255,255,255,.04);color:#c9dced}
+.stellar-icon-button:hover{border-color:rgba(167,216,250,.5);background:rgba(116,174,220,.12)}
+.stellar-live{display:flex;align-items:center;gap:7px;color:#8da8c2;font-size:7px;letter-spacing:1.2px;white-space:nowrap}
+.stellar-live i{width:6px;height:6px;border-radius:50%;background:#8edbb3;box-shadow:0 0 9px #8edbb3}
+.stellar-main{min-height:calc(100vh - 68px);width:100%}
+.stellar-context{display:flex;align-items:center;gap:11px;min-height:43px;padding:0 clamp(18px,3.4vw,54px);border-bottom:1px solid rgba(151,189,225,.08);color:#667f99;font-size:8px;letter-spacing:.8px}
+.stellar-context b{color:#38506a}.stellar-context strong{color:#b5cce1;font-weight:500}
+.stellar-context-right{margin-left:auto;color:#6885a1;font-size:7px;letter-spacing:1.1px}
+.page-wrap{max-width:1600px;margin:0 auto;padding:25px clamp(18px,3.4vw,54px) 28px}
+.mission-dashboard{gap:15px}
+.mission-heading{padding:3px 2px 7px}
+.mission-heading h1{font-size:clamp(29px,2.8vw,40px);letter-spacing:-1.8px}
+.mission-heading p{font-size:11px}
+.mission-stage{grid-template-columns:minmax(0,1fr) 290px;min-height:clamp(430px,43vw,560px);gap:13px}
+.mission-universe{min-height:clamp(430px,43vw,560px);border-radius:17px;background:#050b16}
+.mission-universe:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,16,29,.1),transparent 52%,rgba(5,11,20,.13))}
+.mission-planet-core{width:min(39vw,440px);right:12%;background:radial-gradient(ellipse at 33% 23%,#edf8ff 0%,#9fc9e7 8%,transparent 27%),repeating-linear-gradient(165deg,transparent 0 19px,rgba(204,229,249,.14) 21px 25px,transparent 29px 45px),radial-gradient(circle at 34% 30%,#91b4d1,#587f9f 37%,#253f5b 68%,#071321 100%);box-shadow:inset -55px -35px 82px #030914,inset 12px 9px 32px rgba(220,241,255,.26),0 0 95px rgba(103,174,229,.25)}
+.mission-planet-halo{width:min(45vw,500px);right:7%}
+.mission-orbit{width:min(56vw,680px);height:230px}
+.mission-orbit.orbit-b{width:min(47vw,560px);height:310px}
+.mission-copy{left:clamp(28px,4.5vw,68px);max-width:39%}
+.mission-copy h2{font-size:clamp(34px,3.5vw,54px);line-height:1.04}
+.mission-copy p{font-size:11px;max-width:390px}
+.mission-focus{right:22px;top:22px;width:205px;padding:15px;background:rgba(10,22,38,.62)}
+.mission-intel{padding:15px;gap:11px;border-radius:15px;background:linear-gradient(155deg,rgba(25,48,73,.94),rgba(8,17,30,.98))}
+.mission-intel article{padding:15px;background:rgba(3,10,19,.4)}
+.mission-intel article strong{font-size:30px}
+.mission-bottom{gap:12px;grid-template-columns:.85fr 1fr 1.15fr 1.2fr}
+.mission-card{min-height:165px;padding:16px;border-radius:13px;background:linear-gradient(145deg,rgba(18,33,51,.97),rgba(7,15,26,.98))}
+.section-panel{border-radius:16px;border-color:var(--stellar-line);background:linear-gradient(145deg,rgba(14,27,43,.96),rgba(7,14,24,.98));box-shadow:0 18px 50px rgba(0,0,0,.15)}
+.view-panel{padding:clamp(17px,2vw,28px)}
+.section-heading h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.7px}
+.system-item,.compare-option,.viewer-info-block,.viewer-canvas{border-color:var(--stellar-line)}
+.viewer-layout{gap:14px}
+.viewer-main,.viewer-sidebar{border:1px solid var(--stellar-line);border-radius:15px;background:linear-gradient(145deg,rgba(15,29,46,.96),rgba(6,13,23,.98))}
+.viewer-main{padding:18px}
+.viewer-sidebar{padding:13px}
+.viewer-canvas{border-radius:13px}
+.page-footer{border-color:rgba(151,189,225,.1);color:#7188a1;font-size:7px;letter-spacing:1px}
+.stellar-footer{margin-top:18px;padding-top:14px}
+@media(max-width:1180px){.stellar-header{gap:12px;padding-inline:18px}.stellar-nav-link{padding-inline:9px;font-size:8px}.stellar-nav-link svg{display:none}.stellar-live{display:none}.mission-stage{grid-template-columns:minmax(0,1fr) 250px}}
+@media(max-width:850px){.stellar-header{align-items:flex-start;flex-wrap:wrap;padding:12px 16px 9px}.stellar-brand{min-height:38px}.stellar-actions{margin-left:auto}.stellar-navigation{order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding:2px 0 5px;scrollbar-width:none}.stellar-navigation::-webkit-scrollbar{display:none}.stellar-nav-link{flex:0 0 auto}.stellar-nav-link svg{display:block}.stellar-context{padding-inline:17px}.page-wrap{padding:19px 16px 24px}.mission-stage{grid-template-columns:1fr}.mission-intel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.intel-head,.intel-button{grid-column:1/-1}.mission-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.stellar-header{padding-inline:12px}.stellar-nav-link{min-height:36px;padding-inline:10px;font-size:8px}.stellar-nav-link svg{width:13px}.stellar-brand strong{font-size:11px}.stellar-context-right{display:none}.page-wrap{padding-inline:12px}.mission-universe{min-height:510px}.mission-copy{top:31px;left:21px;max-width:86%}.mission-copy h2{font-size:32px}.mission-planet-core{width:220px;right:0;top:66%}.mission-planet-halo{width:260px;right:-4%;top:66%}.mission-focus{bottom:42px;top:auto;left:12px;right:auto;width:160px}.mission-intel{grid-template-columns:1fr}.intel-head,.intel-button{grid-column:auto}.mission-bottom{grid-template-columns:1fr}.page-footer{gap:8px;flex-direction:column;align-items:flex-start}.viewer-main{padding:12px}}
+@media(prefers-reduced-motion:reduce){.mission-planet-core{animation:none}}
