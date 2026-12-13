@@ -4,7 +4,7 @@ A clean, scientific platform for exploring confirmed exoplanets using public dat
 
 ## Current status
 
-The initial web application foundation is being built with React, TypeScript and Vite. The first milestone focuses on a responsive scientific dashboard and a live exoplanet catalogue.
+The web application foundation uses React, TypeScript and Vite. The current milestone includes a responsive scientific dashboard and a live exoplanet catalogue.
 
 ## Stack
 
@@ -20,7 +20,15 @@ npm install
 npm run dev
 ```
 
-## Data source
+## NASA data connection
+
+The browser requests data from the local route `/api/exoplanets`. Vite forwards this request to the NASA Exoplanet Archive TAP endpoint:
+
+`https://exoplanetarchive.ipac.caltech.edu/TAP/sync`
+
+This development proxy avoids making a cross-origin request directly from the browser, which is blocked by the archive's CORS policy. The same proxy is configured for Vite preview.
+
+For production hosting, replace the Vite development proxy with a server-side API route or the planned NestJS backend. A Vite proxy is not a production backend.
 
 NASA Exoplanet Archive: https://exoplanetarchive.ipac.caltech.edu/
 
