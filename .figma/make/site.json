@@ -1,0 +1,10 @@
+{
+  "description": "A interface digital ajuda usuários a acessar e navegar por serviços e informações de forma simples e organizada.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
