@@ -17,7 +17,7 @@ export async function fetchPlanets(): Promise<Planet[]> {
   const params = new URLSearchParams({
     query,
     format: 'json',
-    MAXREC: '250',
+    maxrec: '250',
   })
 
   const response = await fetch(`${API_URL}?${params.toString()}`)
