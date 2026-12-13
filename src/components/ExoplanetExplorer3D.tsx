@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls, Stars } from '@react-three/drei'
 import * as THREE from 'three'
 import { Activity, Info, RotateCcw, Search, ZoomIn, ZoomOut } from 'lucide-react'
@@ -81,7 +81,17 @@ function PlanetMesh({ planet, autoRotate }: { planet: Planet; autoRotate: boolea
   </group>
 }
 
-function OrbitalScene({ planet, autoRotate }: { planet: Planet; autoRotate: boolean }) {
+function CameraZoom({ zoom }: { zoom: number }) {
+  const { camera } = useThree()
+  useEffect(() => {
+    camera.position.set(0, 0.7, zoom)
+    camera.lookAt(0, 0, 0)
+    camera.updateProjectionMatrix()
+  }, [camera, zoom])
+  return null
+}
+
+function OrbitalScene({ planet, autoRotate, zoom }: { planet: Planet; autoRotate: boolean; zoom: number }) {
   const starColor = '#f5d7a0'
   return <>
     <color attach="background" args={['#050a13']} />
@@ -103,6 +113,7 @@ function OrbitalScene({ planet, autoRotate }: { planet: Planet; autoRotate: bool
     </mesh>
     <PlanetMesh planet={planet} autoRotate={autoRotate} />
     <Stars radius={35} depth={24} count={1800} factor={3} saturation={0.15} fade speed={0.25} />
+    <CameraZoom zoom={zoom} />
     <OrbitControls makeDefault enableDamping dampingFactor={0.07} minDistance={2.2} maxDistance={9} enablePan={false} />
   </>
 }
@@ -126,8 +137,8 @@ export default function ExoplanetExplorer3D({ planets }: Props) {
         <span className="viewer-mode"><span className="status-dot" /> CENA INTERATIVA</span>
       </div>
       <div className="viewer-canvas">
-        <Canvas camera={{ position: [0, 0.7, zoom], fov: 42 }} dpr={[1, 1.7]} gl={{ antialias: true, alpha: false }}>
-          <OrbitalScene planet={selected} autoRotate={autoRotate} />
+        <Canvas camera={{ position: [0, 0.7, 4.8], fov: 42 }} dpr={[1, 1.7]} gl={{ antialias: true, alpha: false }}>
+          <OrbitalScene planet={selected} autoRotate={autoRotate} zoom={zoom} />
         </Canvas>
         <div className="viewer-overlay viewer-overlay-top"><span>REPRESENTAÇÃO ARTÍSTICA 3D</span><span>{typeLabel[type]}</span></div>
         <div className="viewer-overlay viewer-overlay-bottom"><span>Arraste para girar</span><span>Roda do mouse para aproximar</span></div>
