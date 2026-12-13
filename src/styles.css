@@ -195,3 +195,45 @@ td { color: #9aa9bc; font-size: 10px; padding: 13px 9px; border-bottom: 1px soli
 .modal-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:15px; }
 @media(max-width:900px) { .system-grid { grid-template-columns:1fr; } .compare-picker { grid-template-columns:1fr; } }
 @media(max-width:600px) { .system-item { flex-wrap:wrap; } .system-distance { width:100%; padding-left:51px; } .compare-options { grid-template-columns:1fr; } .section-heading { align-items:flex-start; flex-wrap:wrap; } .modal-actions .action-button { flex:1; } }
+
+/* Visualizador tridimensional científico */
+.viewer-layout { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr); gap:14px; align-items:start; }
+.viewer-main,.viewer-sidebar { min-width:0; }
+.viewer-main { overflow:hidden; border:1px solid var(--line); border-radius:12px; background:#0e1724; }
+.viewer-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:17px 19px; border-bottom:1px solid var(--line); }
+.viewer-toolbar h3 { margin:6px 0 0; color:#e2eaf5; font:600 15px 'Space Grotesk',sans-serif; }
+.viewer-mode { display:flex; align-items:center; gap:8px; color:#8da8c5; font-size:8px; font-weight:700; letter-spacing:1px; }
+.viewer-mode .status-dot { margin:0; }
+.viewer-canvas { position:relative; height: min(62vh,560px); min-height:340px; background:#050a13; }
+.viewer-canvas canvas { display:block; width:100%; height:100%; }
+.viewer-overlay { position:absolute; left:15px; right:15px; display:flex; justify-content:space-between; gap:10px; color:#8da1ba; font-size:8px; letter-spacing:1px; pointer-events:none; text-shadow:0 1px 8px #000; }
+.viewer-overlay-top { top:15px; }
+.viewer-overlay-bottom { bottom:14px; color:#a6b5c7; font-size:9px; letter-spacing:0; }
+.viewer-controls { display:flex; flex-wrap:wrap; gap:7px; padding:12px 15px; border-top:1px solid var(--line); }
+.viewer-control { display:inline-flex; align-items:center; gap:7px; padding:8px 10px; border:1px solid var(--line); border-radius:7px; background:#111e2e; color:#9db1c9; font-size:9px; }
+.viewer-control:hover,.viewer-control.active { color:#dcecff; background:#1a2c42; border-color:rgba(145,184,232,.28); }
+.viewer-disclaimer { display:flex; align-items:flex-start; gap:8px; margin:0; padding:12px 15px 14px; border-top:1px solid var(--line); color:#8798ad; font-size:9px; line-height:1.6; }
+.viewer-disclaimer svg { flex:0 0 auto; color:#9bb9dc; }
+.viewer-sidebar { display:grid; gap:11px; }
+.viewer-info-block { padding:15px; border:1px solid var(--line); border-radius:10px; background:#0e1724; }
+.viewer-search { margin-top:11px; }
+.viewer-planet-list { display:grid; gap:4px; margin-top:9px; max-height:230px; overflow:auto; }
+.viewer-planet-option { display:flex; align-items:center; gap:10px; width:100%; padding:9px; border:1px solid transparent; border-radius:7px; background:transparent; color:#d4e0ee; text-align:left; font-size:10px; }
+.viewer-planet-option:hover,.viewer-planet-option.selected { background:#17283d; border-color:var(--line); }
+.viewer-planet-option small { display:block; margin-top:3px; color:#7e90a7; font-size:9px; }
+.viewer-planet-dot { width:20px; height:20px; flex:0 0 auto; border-radius:50%; background:radial-gradient(circle at 30% 25%,#d5e6f7,#6486a8 52%,#18283c); box-shadow:0 0 12px rgba(126,170,216,.2); }
+.selected-object h2 { margin:9px 0 5px; color:#edf4fc; font:600 21px 'Space Grotesk',sans-serif; }
+.selected-object p { margin:0 0 10px; color:#8798ad; font-size:10px; }
+.selected-object p strong { color:#c8d8e9; font-weight:600; }
+.classification-label { display:inline-flex; padding:6px 8px; border:1px solid rgba(145,184,232,.2); border-radius:6px; color:#a9c8e9; background:rgba(145,184,232,.07); font-size:9px; }
+.viewer-section-title { display:flex; align-items:center; gap:8px; margin-bottom:12px; color:#cbd9e9; font-size:11px; }
+.viewer-section-title svg { color:#91b8e8; }
+.viewer-metrics { display:grid; gap:0; }
+.viewer-metric { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:9px 0; border-bottom:1px solid rgba(164,185,216,.07); }
+.viewer-metric:last-child { border-bottom:0; padding-bottom:0; }
+.viewer-metric span { color:#8292a7; font-size:9px; }
+.viewer-metric strong { color:#dce7f4; font-size:10px; font-weight:600; text-align:right; }
+.science-note strong { color:#cbd9e9; font-size:10px; }
+.science-note p { margin:7px 0 0; color:#8192a8; font-size:9px; line-height:1.7; }
+@media(max-width:1000px) { .viewer-layout { grid-template-columns:1fr; } .viewer-sidebar { grid-template-columns:repeat(2,minmax(0,1fr)); } .viewer-info-block:first-child { grid-column:1/-1; } }
+@media(max-width:600px) { .viewer-sidebar { grid-template-columns:1fr; } .viewer-info-block:first-child { grid-column:auto; } .viewer-canvas { height:390px; min-height:320px; } .viewer-toolbar { align-items:flex-start; flex-direction:column; } .viewer-controls { display:grid; grid-template-columns:1fr 1fr; } .viewer-control { justify-content:center; } .viewer-overlay { font-size:7px; } }
